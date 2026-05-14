@@ -5,7 +5,7 @@ import pandas as pd
 import tkinter as tk
 from tkinter import filedialog, messagebox
 
-# --- 1. FUNÇÃO DE EXTRAÇÃO (Lógica do XML) ---
+# 1.FUNÇÃO DE EXTRAÇÃO
 def extrair_dados_nfe(caminho_xml):
     tree = ET.parse(caminho_xml)
     root = tree.getroot()
@@ -20,7 +20,7 @@ def extrair_dados_nfe(caminho_xml):
     data_hora_bruta = root.find('.//dhEmi').text 
     valor_total = root.find('.//vNF').text
 
-    # Limpeza Nuclear com Regex (Captura apenas AAAA-MM-DD e HH:MM:SS)
+    # Limpeza com Regex
     padrao = r'(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})'
     busca = re.search(padrao, data_hora_bruta)
     data_hora_final = f"{busca.group(1)} {busca.group(2)}" if busca else data_hora_bruta
@@ -41,7 +41,7 @@ def extrair_dados_nfe(caminho_xml):
         })
     return itens_da_nota
 
-# --- 2. FUNÇÕES DA INTERFACE ---
+# 2. FUNÇÕES DA INTERFACE
 def selecionar_pasta():
     caminho = filedialog.askdirectory()
     if caminho:
@@ -126,7 +126,7 @@ def processar():
     except Exception as e:
         messagebox.showerror("Erro Crítico", f"Erro ao gerar Excel: {e}")
 
-# --- 3. CONSTRUÇÃO DA JANELA ---
+# 3. CONSTRUÇÃO DA JANELA
 janela = tk.Tk()
 janela.title("Conversor de XML para Excel")
 janela.geometry("550x250")
